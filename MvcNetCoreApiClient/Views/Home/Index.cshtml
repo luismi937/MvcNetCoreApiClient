@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .personas-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        background-color: #fff;
+    }
+
+    .personas-table th,
+    .personas-table td {
+        border: 1px solid #dee2e6;
+        padding: 0.75rem;
+        text-align: left;
+    }
+
+    .personas-table thead {
+        background-color: #f8f9fa;
+    }
+
+    .personas-table tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .personas-table tbody tr:hover {
+        background-color: #e9ecef;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#btnPersonas').click(function () {
+                let url ="https://apipersonaslmcd-bmbta5fhfahsemfk.italynorth-01.azurewebsites.net/";
+                let request = "api/personas";
+                $.ajax({
+                    url: url + request,
+                    method: "GET",
+                    success: function (data) {
+                        console.log(data);
+                        let tbody = $("table tbody");
+                        tbody.empty();
+                        data.forEach(function (persona) {
+                            let row = `<tr>
+                                <td>${persona.idPersona ?? persona.IdPersona ?? persona.id ?? ''}</td>
+                                <td>${persona.nombre ?? persona.Nombre ?? ''}</td>
+                                <td>${persona.email ?? persona.Email ?? ''}</td>
+                                <td>${persona.edad ?? persona.Edad ?? ''}</td>
+                            </tr>`;
+                            tbody.append(row);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}
+
+<div class="text-center">
+    <h1 class="display-4">Personas Client</h1>
+    <button id="btnPersonas" class="btn btn-warning">Load Personas</button>
+    <table class="personas-table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Edad</th>
+            </tr>
+</thead>
+<tbody></tbody>
+    </table>
+</div>
